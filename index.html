@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2,000-Galaxy 3D Atlas</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="atlas" aria-label="3D atlas of nearby galaxies"></canvas>
+
+      <section class="topbar" aria-label="Galaxy atlas controls">
+        <div>
+          <p class="eyebrow">Nearby extragalactic volume</p>
+          <h1>2,000-Galaxy 3D Atlas</h1>
+        </div>
+        <div class="control-row">
+          <label class="search">
+            <span>Search</span>
+            <input id="searchInput" list="galaxyNames" type="search" autocomplete="off" placeholder="NGC 300, M 31, IC 342" />
+            <datalist id="galaxyNames"></datalist>
+          </label>
+          <label class="radius-control">
+            <span>Radius</span>
+            <select id="radiusSelect" aria-label="Visible radius in megaparsecs"></select>
+          </label>
+          <button id="resetView" type="button">Reset</button>
+        </div>
+      </section>
+
+      <aside class="details" aria-live="polite">
+        <div class="details-header">
+          <p id="rankLabel">Selected galaxy</p>
+          <h2 id="galaxyName">Milky Way reference</h2>
+        </div>
+        <dl class="stats">
+          <div>
+            <dt>Distance</dt>
+            <dd id="distance">0 Mpc</dd>
+          </div>
+          <div>
+            <dt>Type</dt>
+            <dd id="category">spiral galaxy</dd>
+          </div>
+          <div>
+            <dt>Hubble</dt>
+            <dd id="hubble">SBbc</dd>
+          </div>
+          <div>
+            <dt>Mass</dt>
+            <dd id="mass">unknown</dd>
+          </div>
+          <div>
+            <dt>Sky</dt>
+            <dd id="sky">RA 0, Dec 0</dd>
+          </div>
+          <div>
+            <dt>XYZ</dt>
+            <dd id="coords">0, 0, 0 Mpc</dd>
+          </div>
+        </dl>
+      </aside>
+
+      <section class="legend" aria-label="Galaxy type legend">
+        <button data-family="elliptical" type="button">elliptical</button>
+        <button data-family="lenticular" type="button">lenticular</button>
+        <button data-family="spiral" type="button">spiral</button>
+        <button data-family="dwarf" type="button">dwarf</button>
+        <button data-family="irregular" type="button">irregular</button>
+        <button data-family="early" type="button">early-type</button>
+        <button data-family="late" type="button">late-type</button>
+        <button data-family="unknown" type="button">unclassified</button>
+      </section>
+
+      <div id="hoverLabel" class="hover-label" hidden></div>
+      <div class="scale-note">
+        <span>Distances from the 50 Mpc Galaxy Catalog. Positions use RA, Dec, and best distance estimates.</span>
+        <strong id="filterStatus">Showing all 2,000 galaxies</strong>
+      </div>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

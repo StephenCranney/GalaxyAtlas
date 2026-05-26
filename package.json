@@ -1,0 +1,11 @@
+{
+  "name": "nearby-galaxies-3d-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive Three.js atlas of the nearest 2,000 galaxies from the 50 Mpc Galaxy Catalog.",
+  "scripts": {
+    "start": "node scripts/server.mjs",
+    "build:data": "node scripts/build-galaxy-data.mjs"
+  }
+}
